@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СНОГШИБАТЕЛЬНАЯ 🌈 МЕГА-ИГРА</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Arial', system-ui, sans-serif;
+            padding: 16px;
+            margin: 0;
+            animation: bgPulse 10s infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+            50% { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+            100% { background: linear-gradient(135deg, #200122, #6f0000, #200122); }
+        }
+
+        .game-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            border-radius: 60px 60px 40px 40px;
+            padding: 25px 25px 35px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 4px #ffd70088, 0 0 30px #ffae00;
+            transition: all 0.3s;
+        }
+
+        .game-wrapper:hover {
+            box-shadow: 0 30px 70px gold, 0 0 0 6px gold, 0 0 50px #ff6600;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px 30px;
+            border-radius: 100px;
+            margin-bottom: 30px;
+            border: 2px solid cyan;
+            color: white;
+            text-shadow: 0 0 10px cyan, 0 0 20px blue;
+            font-weight: bold;
+            font-size: 1.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-box, .time-box {
+            background: radial-gradient(circle, #ffffcc, #ffcc00);
+            color: black;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 900;
+            box-shadow: 0 0 30px yellow, inset 0 -3px 0 #aa8800;
+            border: 2px solid white;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+        }
+
+        .time-box {
+            background: radial-gradient(circle, #ffb3b3, #ff4444);
+            box-shadow: 0 0 30px red, inset 0 -3px 0 #880000;
+        }
+
+        .game-area {
+            position: relative;
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 50px;
+            padding: 20px;
+            border: 4px dashed rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 0 50px rgba(0,255,255,0.3), 0 20px 30px black;
+            margin-bottom: 25px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: radial-gradient(circle at 30% 30%, #2b1b4e, #0b0722);
+            border-radius: 40px;
+            box-shadow: 0 0 50px #7f00ff, 0 0 20px 5px #00ffff;
+            border: 3px solid white;
+            cursor: crosshair;
+            transition: 0.2s;
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        canvas:active {
+            transform: scale(1.01);
+            box-shadow: 0 0 80px fuchsia, 0 0 30px aqua;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #ffff00);
+            background-size: 200% 200%;
+            border: none;
+            font-size: 2rem;
+            font-weight: 900;
+            padding: 18px 45px;
+            border-radius: 60px;
+            color: white;
+            text-shadow: 3px 3px 0 #aa00aa;
+            box-shadow: 0 10px 0 #aa22ff, 0 15px 30px black, 0 0 30px cyan;
+            cursor: pointer;
+            transition: 0.1s linear;
+            border: 2px solid white;
+            letter-spacing: 3px;
+            animation: btnGradient 3s infinite alternate;
+        }
+
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 5px 0 #aa22ff, 0 20px 30px black;
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: gold;
+            text-shadow: 0 0 10px red, 0 0 30px orange;
+            min-height: 4rem;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 50px;
+        }
+
+        footer {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0.8;
+            font-style: italic;
+            text-shadow: 0 0 5px cyan;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="header">
+            <span>✨ МЕГА КЛИКЕР ✨</span>
+            <div class="score-box" id="scoreDisplay">0</div>
+            <div class="time-box" id="timeDisplay">30</div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="startBtn">🚀 СТАРТ</button>
+            <button class="btn" id="resetBtn">🔄 РЕСЕТ</button>
+        </div>
+
+        <div id="messageBox" class="message">👇 ЖМИ СТАРТ ИЛИ КЛИКАЙ ПО ЦЕЛЯМ! 👇</div>
+        <footer>⚡ КРУЧЕ ЧЕМ ПРОСТО ИГРА — ЭТО ВЗРЫВ МОЗГА! ⚡</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ------ Элементы ------
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreSpan = document.getElementById('scoreDisplay');
+            const timeSpan = document.getElementById('timeDisplay');
+            const messageDiv = document.getElementById('messageBox');
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // ------ Параметры игры ------
+            let score = 0;
+            let timeLeft = 30;             // секунд
+            let gameActive = false;
+            let gameInterval = null;
+            let animationFrame = null;
+
+            // Цель (круг)
+            let target = {
+                x: 400,
+                y: 200,
+                radius: 40,
+                color: '#FFD966',
+                pulse: 0
+            };
+
+            // Доп. мелочь для крутой графики
+            let particles = [];
+
+            // ------ Обновление счета и времени на экране ------
+            function updateUI() {
+                scoreSpan.textContent = score;
+                timeSpan.textContent = timeLeft;
+            }
+
+            // ------ Создать случайную позицию для цели (в пределах canvas) ------
+            function relocateTarget() {
+                const margin = target.radius + 10;
+                target.x = Math.random() * (canvas.width - margin * 2) + margin;
+                target.y = Math.random() * (canvas.height - margin * 2) + margin;
+            }
+
+            // ------ Эффект частиц при клике (красота) ------
+            function createExplosion(centerX, centerY, color1, color2) {
+                for (let i = 0; i < 18; i++) {
+                    particles.push({
+                        x: centerX,
+                        y: centerY,
+                        vx: (Math.random() - 0.5) * 12,
+                        vy: (Math.random() - 0.5) * 12,
+                        size: Math.random() * 12 + 5,
+                        color: Math.random() > 0.5 ? color1 : color2,
+                        life: 1.0,
+                        decay: 0.02 + Math.random() * 0.03
+                    });
+                }
+            }
+
+            // ------ Обновление и прорисовка частиц ------
+            function drawParticles() {
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    ctx.globalAlpha = p.life;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // движение
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.15; // гравитация
+                    p.life -= p.decay;
+
+                    if (p.life <= 0.02) {
+                        particles.splice(i, 1);
+                    }
+                }
+                ctx.globalAlpha = 1.0;
+            }
+
+            // ------ Рисуем всё: фон, цель, эффекты ------
+            function drawScene() {
+                // чистим канвас
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // 1. Космический фон с "туманностями"
+                const grad = ctx.createRadialGradient(300, 150, 50, 600, 300, 800);
+                grad.addColorStop(0, '#ff4da6');
+                grad.addColorStop(0.3, '#b300ff');
+                grad.addColorStop(0.7, '#1a00cc');
+                grad.addColorStop(1, '#000033');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // звездочки
+                for (let i = 0; i < 100; i++) {
+                    if (i % 2 === 0) continue; // не все, чтобы не засорять
+                    ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.7+0.3})`;
+                    ctx.beginPath();
+                    ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, Math.random()*2.5, 0, Math.PI*2);
+                    ctx.fill();
+                }
+
+                // 2. Цель (пульсирующий круг с обводкой)
+                if (gameActive || !gameActive) { // рисуем всегда, даже если неактивна
+                    const pulseVal = Math.sin(Date.now() * 0.01) * 5;
+                    target.pulse = pulseVal;
+
+                    // свечение
+                    ctx.shadowColor = 'cyan';
+                    ctx.shadowBlur = 35;
+
+                    // основной круг
+                    ctx.beginPath();
+                    ctx.arc(target.x, target.y, target.radius + pulseVal*0.5, 0, 2 * Math.PI);
+                    ctx.fillStyle = target.color;
+                    ctx.fill();
+
+                    // внутренняя обводка
+                    ctx.shadowBlur = 25;
+                    ctx.shadowColor = 'gold';
+                    ctx.strokeStyle = 'white';
+                    ctx.lineWidth = 8;
+                    ctx.stroke();
+
+                    // блик
+                    ctx.shadowBlur = 15;
+                    ctx.beginPath();
+                    ctx.arc(target.x-8, target.y-8, target.radius*0.3, 0, 2*Math.PI);
+                    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                    ctx.fill();
+
+                    // цифра "100" на цели
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = 'red';
+                    ctx.font = 'bold 30px "Segoe UI", "Arial", sans-serif';
+                    ctx.fillStyle = 'black';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('⚡', target.x+2, target.y+2);
+                    ctx.fillStyle = 'yellow';
+                    ctx.fillText('⚡', target.x, target.y);
+
+                    // сброс тени
+                    ctx.shadowBlur = 0;
+                    ctx.shadowColor = 'transparent';
+                }
+
+                // рисуем частицы поверх
+                drawParticles();
+
+                // небольшие логотипы в углах
+                ctx.font = "bold 18px monospace";
+                ctx.fillStyle = "rgba(255,255,255,0.2)";
+                ctx.fillText("МЕГА", 20, 50);
+                ctx.fillText("КРАСОТА", canvas.width-140, canvas.height-30);
+
+                // продолжение анимации
+                animationFrame = requestAnimationFrame(drawScene);
+            }
+
+            // ------ Проверка клика мыши по канвасу ------
+            function handleCanvasClick(e) {
+                if (!gameActive) {
+                    messageDiv.textContent = "😵 ИГРА НЕ АКТИВНА! ЖМИ СТАРТ! 😵";
+                    return;
+                }
+
+                // получаем координаты мыши относительно canvas
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;   // соотношение размеров
+                const scaleY = canvas.height / rect.height;
+
+                const mouseX = (e.clientX - rect.left) * scaleX;
+                const mouseY = (e.clientY - rect.top) * scaleY;
+
+                // дистанция до центра цели
+                const dist = Math.hypot(mouseX - target.x, mouseY - target.y);
+                const hitRadius = target.radius + Math.abs(target.pulse*0.3); // учитываем пульсацию
+
+                if (dist <= hitRadius) {
+                    // ПОПАДАНИЕ!
+                    score += 100;
+                    updateUI();
+
+                    // визуально-звуковой эффект (без звука, но с частицами и сообщением)
+                    messageDiv.innerHTML = "🎉 БАБАХ! +100 ✨";
+                    createExplosion(target.x, target.y, '#FFD700', '#FF4500');
+
+                    // подсветка цели белым
+                    target.color = '#FFAAAA';
+                    setTimeout(() => target.color = '#FFD966', 100);
+
+                    // перемещаем цель
+                    relocateTarget();
+                } else {
+                    messageDiv.innerHTML = "💥 МИМО! ПОПРОБУЙ ЕЩЁ! 💥";
+                    // маленькая вспышка в месте клика
+                    createExplosion(mouseX, mouseY, '#AAAAFF', '#FFFFFF');
+                }
+            }
+
+            // ------ Таймер обратного отсчета ------
+            function gameTimer() {
+                if (!gameActive) return;
+
+                timeLeft -= 1;
+                updateUI();
+
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateUI();
+                    stopGame('⏰ ВРЕМЯ ВЫШЛО! ТВОЙ СЧЕТ: ' + score + ' ⏰');
+                } else {
+                    // каждую секунду меняем сообщение
+                    messageDiv.innerHTML = `🔥 ЕЩЁ ${timeLeft} СЕКУНД! ЛУПИ ЦЕЛЬ! 🔥`;
+                }
+            }
+
+            // ------ Останов игры с сообщением ------
+            function stopGame(msg) {
+                gameActive = false;
+                if (gameInterval) {
+                    clearInterval(gameInterval);
+                    gameInterval = null;
+                }
+                messageDiv.innerHTML = msg + ' 👏 ЖМИ РЕСЕТ ИЛИ СТАРТ ЗАНОВО!';
+            }
+
+            // ------ Сброс/старт новой игры ------
+            function resetGame() {
+                // остановка старого интервала
+                if (gameInterval) {
+                    clearInterval(gameInterval);
+                    gameInterval = null;
+                }
+
+                gameActive = false;
+                score = 0;
+                timeLeft = 30;
+                target.color = '#FFD966';
+                relocateTarget();           // новая позиция
+                particles = [];              // очистка частиц
+                updateUI();
+                messageDiv.innerHTML = '⚡ НОВАЯ ИГРА! ЖМИ СТАРТ! ⚡';
+            }
+
+            function startGame() {
+                // если игра уже активна - не дублируем
+                if (gameActive) {
+                    messageDiv.innerHTML = '🔥 ИГРА УЖЕ ИДЁТ! ЖМИ ПО ЦЕЛИ! 🔥';
+                    return;
+                }
+
+                resetGame();  // чистый старт (но время и счет обнулит, однако нам нужно именно начать заново)
+                // resetGame выставил gameActive=false и данные, теперь активируем
+
+                gameActive = true;
+                timeLeft = 30;   // убедимся
+                score = 0;
+                updateUI();
+                relocateTarget();   // случайное положение
+                particles = [];
+
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(gameTimer, 1000);
+
+                messageDiv.innerHTML = '🚀 ПОГНАЛИ! КЛИКАЙ ПО ЦЕЛИ! 🚀';
+            }
+
+            // ------ Инициализация и слушатели ------
+            canvas.addEventListener('click', handleCanvasClick);
+
+            startBtn.addEventListener('click', () => {
+                startGame();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                resetGame();
+                // если хотим сразу стартовать после ресета - раскоментить, но по тз кнопка отдельно
+                // оставляем так: ресет сбрасывает, но не стартует.
+                messageDiv.innerHTML = '🔄 СБРОС. ЖМИ СТАРТ! 🔄';
+            });
+
+            // начальное размещение цели
+            relocateTarget();
+
+            // запускаем бесконечную отрисовку (фон, частицы)
+            drawScene();
+
+            // первоначальное сообщение
+            messageDiv.innerHTML = '🌈 ДОБРО ПОЖАЛОВАТЬ! ЖМИ "СТАРТ"! 🌈';
+            updateUI();
+        })();
+    </script>
+</body>
+</html>
